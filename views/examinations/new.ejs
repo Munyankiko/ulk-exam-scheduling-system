@@ -1,0 +1,97 @@
+<%- include('../partials/header', { title: 'Schedule Examination' }) %>
+
+<h1>Schedule New Examination</h1>
+<div class="card">
+  <form method="POST" action="/examinations">
+    <div class="form-grid">
+      <div class="field">
+        <label>Date</label>
+        <input type="date" name="date" required>
+      </div>
+      <div class="field">
+        <label>Shift</label>
+        <select name="shift" required>
+          <option value="">-- Select --</option>
+          <option value="Morning">Morning (09:00–11:30)</option>
+          <option value="Afternoon">Afternoon (14:00–16:30)</option>
+          <option value="Evening">Evening (18:00–20:30)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Programme</label>
+        <select name="programme" required>
+          <option value="">-- Select --</option>
+          <% programmes.forEach(p => { %>
+            <option value="<%= p._id %>"><%= p.code %> — <%= p.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Class</label>
+        <select name="class" required>
+          <option value="">-- Select --</option>
+          <% classes.forEach(c => { %>
+            <option value="<%= c._id %>"><%= c.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Module</label>
+        <select name="module" required>
+          <option value="">-- Select --</option>
+          <% modules.forEach(m => { %>
+            <option value="<%= m._id %>"><%= m.code %> — <%= m.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Assessment Type</label>
+        <select name="assessmentType" required>
+          <option value="">-- Select --</option>
+          <option value="CAT">CAT</option>
+          <option value="FAT">FAT</option>
+          <option value="Practical">Practical</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Hall</label>
+        <select name="hall" id="hallSelect" required>
+          <option value="">-- Select --</option>
+          <% halls.forEach(h => { %>
+            <option value="<%= h._id %>" data-capacity="<%= h.capacity %>"><%= h.name %> (capacity <%= h.capacity %>)</option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Room Capacity (auto-filled, editable)</label>
+        <input type="number" name="roomCapacity" id="roomCapacity" min="1">
+      </div>
+      <div class="field">
+        <label>Number of Students</label>
+        <input type="number" name="numberOfStudents" min="1" required>
+      </div>
+      <div class="field">
+        <label>Invigilator</label>
+        <select name="invigilator" required>
+          <option value="">-- Select --</option>
+          <% invigilators.forEach(i => { %>
+            <option value="<%= i._id %>"><%= i.name %></option>
+          <% }) %>
+        </select>
+      </div>
+    </div>
+    <br>
+    <button class="btn" type="submit">Save Examination</button>
+    <a href="/examinations" class="btn secondary">Cancel</a>
+  </form>
+</div>
+
+<script>
+  // Auto-fill room capacity when a hall is selected (demonstrates client-side UX; server still validates)
+  document.getElementById('hallSelect').addEventListener('change', function () {
+    const opt = this.options[this.selectedIndex];
+    document.getElementById('roomCapacity').value = opt.dataset.capacity || '';
+  });
+</script>
+
+<%- include('../partials/footer') %>

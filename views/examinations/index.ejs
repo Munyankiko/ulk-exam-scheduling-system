@@ -1,0 +1,92 @@
+<%- include('../partials/header', { title: 'Examinations' }) %>
+
+<h1>Examination Timetable</h1>
+<div class="btn-row"><a href="/examinations/new" class="btn">+ Schedule Examination</a></div>
+
+<form class="filter-bar" method="GET" action="/examinations">
+  <div class="field">
+    <label>Date</label>
+    <input type="date" name="date" value="<%= query.date || '' %>">
+  </div>
+  <div class="field">
+    <label>Shift</label>
+    <select name="shift">
+      <option value="">All</option>
+      <option value="Morning" <%= query.shift==='Morning'?'selected':'' %>>Morning</option>
+      <option value="Afternoon" <%= query.shift==='Afternoon'?'selected':'' %>>Afternoon</option>
+      <option value="Evening" <%= query.shift==='Evening'?'selected':'' %>>Evening</option>
+    </select>
+  </div>
+  <div class="field">
+    <label>Hall</label>
+    <select name="hall">
+      <option value="">All</option>
+      <% halls.forEach(h => { %>
+        <option value="<%= h._id %>" <%= query.hall===String(h._id)?'selected':'' %>><%= h.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="field">
+    <label>Programme</label>
+    <select name="programme">
+      <option value="">All</option>
+      <% programmes.forEach(p => { %>
+        <option value="<%= p._id %>" <%= query.programme===String(p._id)?'selected':'' %>><%= p.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="field">
+    <label>Module</label>
+    <select name="module">
+      <option value="">All</option>
+      <% modules.forEach(m => { %>
+        <option value="<%= m._id %>" <%= query.module===String(m._id)?'selected':'' %>><%= m.code %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="field">
+    <label>Invigilator</label>
+    <select name="invigilator">
+      <option value="">All</option>
+      <% invigilators.forEach(i => { %>
+        <option value="<%= i._id %>" <%= query.invigilator===String(i._id)?'selected':'' %>><%= i.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <button class="btn" type="submit">Search</button>
+  <a href="/examinations" class="btn secondary">Reset</a>
+</form>
+
+<table>
+  <tr>
+    <th>Date</th><th>Day</th><th>Shift</th><th>Time</th><th>Programme</th><th>Class</th>
+    <th>Module</th><th>Type</th><th>Hall</th><th>Students</th><th>Invigilator</th><th>Actions</th>
+  </tr>
+  <% examinations.forEach(e => { %>
+    <tr>
+      <td><%= e.date.toISOString().slice(0,10) %></td>
+      <td><%= e.day %></td>
+      <td><span class="badge <%= e.shift.toLowerCase() %>"><%= e.shift %></span></td>
+      <td><%= e.startTime %>–<%= e.endTime %></td>
+      <td><%= e.programme ? e.programme.name : '—' %></td>
+      <td><%= e.class ? e.class.name : '—' %></td>
+      <td><%= e.module ? e.module.code : '—' %></td>
+      <td><%= e.assessmentType %></td>
+      <td><%= e.hall ? e.hall.name : '—' %></td>
+      <td><%= e.numberOfStudents %></td>
+      <td><%= e.invigilator ? e.invigilator.name : '—' %></td>
+      <td>
+        <a href="/examinations/<%= e._id %>/edit" class="btn secondary">Edit</a>
+        <form class="inline" method="POST" action="/examinations/<%= e._id %>?_method=DELETE"
+              onsubmit="return confirm('Delete this examination?')">
+          <button class="btn danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  <% if (examinations.length === 0) { %>
+    <tr><td colspan="12" class="empty">No examinations match this search.</td></tr>
+  <% } %>
+</table>
+
+<%- include('../partials/footer') %>

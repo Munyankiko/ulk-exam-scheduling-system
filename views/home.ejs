@@ -1,0 +1,63 @@
+<%- include('partials/header', { title: 'Home' }) %>
+
+<div class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Kigali Independent University</span>
+    <h1>Examination Scheduling &amp; Resource Management</h1>
+    <p class="subtitle">Manage timetables, halls, invigilators and student allocations from one place 
+      no more spreadsheets.</p>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card">
+    <span class="stat-number"><%= stats.examCount %></span>
+    <span class="stat-label">Examinations Scheduled</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-number"><%= stats.hallCount %></span>
+    <span class="stat-label">Registered Halls</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-number"><%= stats.invigilatorCount %></span>
+    <span class="stat-label">Invigilators</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-number"><%= stats.programmeCount %></span>
+    <span class="stat-label">Programmes</span>
+  </div>
+</div>
+
+<h2 class="section-heading">Manage</h2>
+<div class="report-grid">
+  <a href="/examinations" class="report-tile">
+    <i class="fa-solid fa-calendar-days tile-icon"></i>
+    Examinations<br><small>Schedule, search, timetable</small>
+  </a>
+  <a href="/halls" class="report-tile">
+    <i class="fa-solid fa-building-columns tile-icon"></i>
+    Halls<br><small>Register &amp; manage venues</small>
+  </a>
+  <a href="/invigilators" class="report-tile">
+    <i class="fa-solid fa-user-tie tile-icon"></i>
+    Invigilators<br><small>Assign &amp; manage staff</small>
+  </a>
+  <a href="/modules" class="report-tile">
+    <i class="fa-solid fa-book tile-icon"></i>
+    Modules<br><small>Course modules</small>
+  </a>
+  <a href="/programmes" class="report-tile">
+    <i class="fa-solid fa-graduation-cap tile-icon"></i>
+    Programmes<br><small>Academic programmes</small>
+  </a>
+  <a href="/classes" class="report-tile">
+    <i class="fa-solid fa-people-group tile-icon"></i>
+    Classes<br><small>Student classes/intakes</small>
+  </a>
+  <a href="/reports" class="report-tile">
+    <i class="fa-solid fa-chart-column tile-icon"></i>
+    Reports<br><small>Timetables &amp; analytics</small>
+  </a>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('../partials/header', { title: 'Edit Class' }) %>
+
+<h1>Edit Class</h1>
+<div class="card">
+  <form method="POST" action="/classes/<%= cls._id %>?_method=PUT">
+    <div class="field">
+      <label>Class Name</label>
+      <input type="text" name="name" value="<%= cls.name %>" required>
+    </div>
+    <div class="field">
+      <label>Programme</label>
+      <select name="programme" required>
+        <% programmes.forEach(p => { %>
+          <option value="<%= p._id %>" <%= String(cls.programme) === String(p._id) ? 'selected' : '' %>>
+            <%= p.code %> — <%= p.name %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="field">
+      <label>Intake</label>
+      <input type="text" name="intake" value="<%= cls.intake || '' %>">
+    </div>
+    <button class="btn" type="submit">Update</button>
+    <a href="/classes" class="btn secondary">Cancel</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('../partials/header', { title: 'Add Invigilator' }) %>
+
+<h1>Register Invigilator</h1>
+<div class="card">
+  <form method="POST" action="/invigilators">
+    <div class="field">
+      <label>Full Name</label>
+      <input type="text" name="name" required>
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" name="email">
+    </div>
+    <div class="field">
+      <label>Phone</label>
+      <input type="text" name="phone">
+    </div>
+    <button class="btn" type="submit">Save</button>
+    <a href="/invigilators" class="btn secondary">Cancel</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

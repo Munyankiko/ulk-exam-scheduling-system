@@ -1,0 +1,23 @@
+<%- include('../partials/header', { title: 'Schedule by Programme' }) %>
+
+<h1>Examination Schedule by Programme</h1>
+
+<% results.forEach(r => { %>
+  <div class="card">
+    <h2><%= r._id %> — <%= r.totalExams %> exam(s)</h2>
+    <table>
+      <tr><th>Date</th><th>Shift</th></tr>
+      <% r.exams.forEach(ex => { %>
+        <tr>
+          <td><%= new Date(ex.date).toISOString().slice(0,10) %></td>
+          <td><%= ex.shift %></td>
+        </tr>
+      <% }) %>
+    </table>
+  </div>
+<% }) %>
+<% if (results.length === 0) { %>
+  <p class="empty">No data yet.</p>
+<% } %>
+
+<%- include('../partials/footer') %>

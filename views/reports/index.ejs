@@ -1,0 +1,18 @@
+<%- include('../partials/header', { title: 'Reports' }) %>
+
+<h1>Reports</h1>
+<p class="subtitle">Generated using the MongoDB Aggregation Framework</p>
+
+<div class="report-grid">
+  <a href="/reports/daily" class="report-tile">📅 Daily Timetable</a>
+  <a href="/reports/shift/Morning" class="report-tile">🌅 Morning Shift Timetable</a>
+  <a href="/reports/shift/Afternoon" class="report-tile">🌤️ Afternoon Shift Timetable</a>
+  <a href="/reports/shift/Evening" class="report-tile">🌙 Evening Shift Timetable</a>
+  <a href="/reports/hall-utilization" class="report-tile">🏛️ Hall Utilization</a>
+  <a href="/reports/students-per-exam" class="report-tile">👥 Students per Examination</a>
+  <a href="/reports/invigilator-workload" class="report-tile">🧑‍🏫 Invigilator Workload</a>
+  <a href="/reports/by-programme" class="report-tile">🎓 Schedule by Programme</a>
+  <a href="/reports/by-module" class="report-tile">📘 Schedule by Module</a>
+</div>
+
+<%- include('../partials/footer') %>

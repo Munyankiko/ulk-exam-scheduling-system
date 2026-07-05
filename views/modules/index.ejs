@@ -1,0 +1,27 @@
+<%- include('../partials/header', { title: 'Modules' }) %>
+
+<h1>Modules</h1>
+<div class="btn-row"><a href="/modules/new" class="btn">+ Add Module</a></div>
+
+<table>
+  <tr><th>Code</th><th>Name</th><th>Programme</th><th>Actions</th></tr>
+  <% modules.forEach(m => { %>
+    <tr>
+      <td><%= m.code %></td>
+      <td><%= m.name %></td>
+      <td><%= m.programme ? m.programme.name : '—' %></td>
+      <td>
+        <a href="/modules/<%= m._id %>/edit" class="btn secondary">Edit</a>
+        <form class="inline" method="POST" action="/modules/<%= m._id %>?_method=DELETE"
+              onsubmit="return confirm('Delete this module?')">
+          <button class="btn danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  <% if (modules.length === 0) { %>
+    <tr><td colspan="4" class="empty">No modules yet.</td></tr>
+  <% } %>
+</table>
+
+<%- include('../partials/footer') %>

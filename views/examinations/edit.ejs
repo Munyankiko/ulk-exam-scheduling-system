@@ -1,0 +1,82 @@
+<%- include('../partials/header', { title: 'Edit Examination' }) %>
+
+<h1>Edit Examination</h1>
+<div class="card">
+  <form method="POST" action="/examinations/<%= examination._id %>?_method=PUT">
+    <div class="form-grid">
+      <div class="field">
+        <label>Date</label>
+        <input type="date" name="date" value="<%= examination.date.toISOString().slice(0,10) %>" required>
+      </div>
+      <div class="field">
+        <label>Shift</label>
+        <select name="shift" required>
+          <% ['Morning','Afternoon','Evening'].forEach(s => { %>
+            <option value="<%= s %>" <%= examination.shift===s?'selected':'' %>><%= s %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Programme</label>
+        <select name="programme" required>
+          <% programmes.forEach(p => { %>
+            <option value="<%= p._id %>" <%= String(examination.programme)===String(p._id)?'selected':'' %>><%= p.code %> — <%= p.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Class</label>
+        <select name="class" required>
+          <% classes.forEach(c => { %>
+            <option value="<%= c._id %>" <%= String(examination.class)===String(c._id)?'selected':'' %>><%= c.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Module</label>
+        <select name="module" required>
+          <% modules.forEach(m => { %>
+            <option value="<%= m._id %>" <%= String(examination.module)===String(m._id)?'selected':'' %>><%= m.code %> — <%= m.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Assessment Type</label>
+        <select name="assessmentType" required>
+          <% ['CAT','FAT','Practical'].forEach(t => { %>
+            <option value="<%= t %>" <%= examination.assessmentType===t?'selected':'' %>><%= t %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Hall</label>
+        <select name="hall" required>
+          <% halls.forEach(h => { %>
+            <option value="<%= h._id %>" <%= String(examination.hall)===String(h._id)?'selected':'' %>><%= h.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Room Capacity</label>
+        <input type="number" name="roomCapacity" value="<%= examination.roomCapacity || '' %>" min="1">
+      </div>
+      <div class="field">
+        <label>Number of Students</label>
+        <input type="number" name="numberOfStudents" value="<%= examination.numberOfStudents %>" min="1" required>
+      </div>
+      <div class="field">
+        <label>Invigilator</label>
+        <select name="invigilator" required>
+          <% invigilators.forEach(i => { %>
+            <option value="<%= i._id %>" <%= String(examination.invigilator)===String(i._id)?'selected':'' %>><%= i.name %></option>
+          <% }) %>
+        </select>
+      </div>
+    </div>
+    <br>
+    <button class="btn" type="submit">Update Examination</button>
+    <a href="/examinations" class="btn secondary">Cancel</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

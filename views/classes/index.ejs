@@ -1,0 +1,27 @@
+<%- include('../partials/header', { title: 'Classes' }) %>
+
+<h1>Classes</h1>
+<div class="btn-row"><a href="/classes/new" class="btn">+ Add Class</a></div>
+
+<table>
+  <tr><th>Name</th><th>Programme</th><th>Intake</th><th>Actions</th></tr>
+  <% classes.forEach(c => { %>
+    <tr>
+      <td><%= c.name %></td>
+      <td><%= c.programme ? c.programme.name : '—' %></td>
+      <td><%= c.intake || '—' %></td>
+      <td>
+        <a href="/classes/<%= c._id %>/edit" class="btn secondary">Edit</a>
+        <form class="inline" method="POST" action="/classes/<%= c._id %>?_method=DELETE"
+              onsubmit="return confirm('Delete this class?')">
+          <button class="btn danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  <% if (classes.length === 0) { %>
+    <tr><td colspan="4" class="empty">No classes yet.</td></tr>
+  <% } %>
+</table>
+
+<%- include('../partials/footer') %>

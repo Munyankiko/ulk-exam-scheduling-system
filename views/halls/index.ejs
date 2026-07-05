@@ -1,0 +1,27 @@
+<%- include('../partials/header', { title: 'Halls' }) %>
+
+<h1>Examination Halls</h1>
+<div class="btn-row"><a href="/halls/new" class="btn">+ Add Hall</a></div>
+
+<table>
+  <tr><th>Name</th><th>Location</th><th>Capacity</th><th>Actions</th></tr>
+  <% halls.forEach(h => { %>
+    <tr>
+      <td><%= h.name %></td>
+      <td><%= h.location || '—' %></td>
+      <td><%= h.capacity %></td>
+      <td>
+        <a href="/halls/<%= h._id %>/edit" class="btn secondary">Edit</a>
+        <form class="inline" method="POST" action="/halls/<%= h._id %>?_method=DELETE"
+              onsubmit="return confirm('Delete this hall?')">
+          <button class="btn danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  <% if (halls.length === 0) { %>
+    <tr><td colspan="4" class="empty">No halls registered yet.</td></tr>
+  <% } %>
+</table>
+
+<%- include('../partials/footer') %>

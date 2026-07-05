@@ -1,0 +1,28 @@
+<%- include('../partials/header', { title: 'Add Class' }) %>
+
+<h1>Add Class</h1>
+<div class="card">
+  <form method="POST" action="/classes">
+    <div class="field">
+      <label>Class Name (e.g. Y1 COT & LS JAN DAY)</label>
+      <input type="text" name="name" required>
+    </div>
+    <div class="field">
+      <label>Programme</label>
+      <select name="programme" required>
+        <option value="">-- Select Programme --</option>
+        <% programmes.forEach(p => { %>
+          <option value="<%= p._id %>"><%= p.code %> — <%= p.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="field">
+      <label>Intake</label>
+      <input type="text" name="intake" placeholder="e.g. January Intake">
+    </div>
+    <button class="btn" type="submit">Save</button>
+    <a href="/classes" class="btn secondary">Cancel</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

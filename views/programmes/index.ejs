@@ -1,0 +1,26 @@
+<%- include('../partials/header', { title: 'Programmes' }) %>
+
+<h1>Programmes</h1>
+<div class="btn-row"><a href="/programmes/new" class="btn">+ Add Programme</a></div>
+
+<table>
+  <tr><th>Code</th><th>Name</th><th>Actions</th></tr>
+  <% programmes.forEach(p => { %>
+    <tr>
+      <td><%= p.code %></td>
+      <td><%= p.name %></td>
+      <td>
+        <a href="/programmes/<%= p._id %>/edit" class="btn secondary">Edit</a>
+        <form class="inline" method="POST" action="/programmes/<%= p._id %>?_method=DELETE"
+              onsubmit="return confirm('Delete this programme?')">
+          <button class="btn danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  <% if (programmes.length === 0) { %>
+    <tr><td colspan="3" class="empty">No programmes yet.</td></tr>
+  <% } %>
+</table>
+
+<%- include('../partials/footer') %>

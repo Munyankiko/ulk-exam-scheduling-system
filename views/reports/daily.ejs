@@ -1,0 +1,34 @@
+<%- include('../partials/header', { title: 'Daily Timetable' }) %>
+
+<h1>Daily Examination Timetable</h1>
+
+<form class="filter-bar" method="GET" action="/reports/daily">
+  <div class="field">
+    <label>Date</label>
+    <input type="date" name="date" value="<%= date %>">
+  </div>
+  <button class="btn" type="submit">Filter</button>
+  <a href="/reports/daily" class="btn secondary">Show All</a>
+</form>
+
+<table>
+  <tr><th>Date</th><th>Shift</th><th>Time</th><th>Programme</th><th>Class</th><th>Module</th><th>Hall</th><th>Students</th><th>Invigilator</th></tr>
+  <% examinations.forEach(e => { %>
+    <tr>
+      <td><%= e.date.toISOString().slice(0,10) %></td>
+      <td><span class="badge <%= e.shift.toLowerCase() %>"><%= e.shift %></span></td>
+      <td><%= e.startTime %>–<%= e.endTime %></td>
+      <td><%= e.programme?.name %></td>
+      <td><%= e.class?.name %></td>
+      <td><%= e.module?.code %></td>
+      <td><%= e.hall?.name %></td>
+      <td><%= e.numberOfStudents %></td>
+      <td><%= e.invigilator?.name %></td>
+    </tr>
+  <% }) %>
+  <% if (examinations.length === 0) { %>
+    <tr><td colspan="9" class="empty">No examinations found.</td></tr>
+  <% } %>
+</table>
+
+<%- include('../partials/footer') %>

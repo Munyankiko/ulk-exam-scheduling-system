@@ -1,0 +1,19 @@
+<%- include('../partials/header', { title: 'Edit Programme' }) %>
+
+<h1>Edit Programme</h1>
+<div class="card">
+  <form method="POST" action="/programmes/<%= programme._id %>?_method=PUT">
+    <div class="field">
+      <label>Code</label>
+      <input type="text" name="code" value="<%= programme.code %>" required>
+    </div>
+    <div class="field">
+      <label>Name</label>
+      <input type="text" name="name" value="<%= programme.name %>" required>
+    </div>
+    <button class="btn" type="submit">Update</button>
+    <a href="/programmes" class="btn secondary">Cancel</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

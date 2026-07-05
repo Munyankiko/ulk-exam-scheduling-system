@@ -1,0 +1,24 @@
+<%- include('../partials/header', { title: shiftName + ' Shift Timetable' }) %>
+
+<h1><%= shiftName %> Shift Timetable</h1>
+
+<table>
+  <tr><th>Date</th><th>Time</th><th>Programme</th><th>Class</th><th>Module</th><th>Hall</th><th>Students</th><th>Invigilator</th></tr>
+  <% examinations.forEach(e => { %>
+    <tr>
+      <td><%= e.date.toISOString().slice(0,10) %></td>
+      <td><%= e.startTime %>–<%= e.endTime %></td>
+      <td><%= e.programme?.name %></td>
+      <td><%= e.class?.name %></td>
+      <td><%= e.module?.code %></td>
+      <td><%= e.hall?.name %></td>
+      <td><%= e.numberOfStudents %></td>
+      <td><%= e.invigilator?.name %></td>
+    </tr>
+  <% }) %>
+  <% if (examinations.length === 0) { %>
+    <tr><td colspan="8" class="empty">No examinations scheduled for this shift.</td></tr>
+  <% } %>
+</table>
+
+<%- include('../partials/footer') %>
